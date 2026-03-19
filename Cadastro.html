@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro — Equipamentos Senac</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="Style.css"/>
+    <link rel="icon" href="fotos/user.png">
+</head>
+<body>
+    <a href="Index.html" class="hero__btn">Voltar</a>
+    <!-- HEADER -->
+    <header class="header-top">
+        <div class="container header-top__inner">
+            <a href="Index.html" class="logo">
+                <span class="logo__crystal">Equipamentos</span>
+                <span class="logo__info">senac</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- FORMULÁRIO DE CADASTRO -->
+    <main class="cadastro-page">
+        <div class="cadastro-box">
+
+            <h2 class="cadastro-box__titulo">Criar conta</h2>
+            <p class="cadastro-box__sub">Preencha os dados abaixo para se cadastrar</p>
+
+            <form class="cadastro-form" id="formCadastro">
+
+                <div class="form-group">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo"/>
+                    <span class="form-erro" id="erroNome"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="Digite seu e-mail"/>
+                    <span class="form-erro" id="erroEmail"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14"/>
+                    <span class="form-erro" id="erroCpf"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="text" id="telefone" name="telefone" placeholder="(00) 00000-0000" maxlength="15"/>
+                    <span class="form-erro" id="erroTelefone"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Mínimo 6 caracteres"/>
+                    <span class="form-erro" id="erroSenha"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmarSenha">Confirmar senha</label>
+                    <input type="password" id="confirmarSenha" name="confirmarSenha" placeholder="Repita sua senha"/>
+                    <span class="form-erro" id="erroConfirmarSenha"></span>
+                </div>
+
+                <button type="submit" class="cadastro-btn">Cadastrar</button>
+
+                <p class="cadastro-login">Já tem conta? <a href="Index.html">Entrar</a></p>
+
+            </form>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Equipamentos Senac. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

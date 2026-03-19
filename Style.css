@@ -1,0 +1,829 @@
+/* =============================================
+   CRYSTAL INFORMÁTICA — style.css
+   ============================================= */
+
+/* ---------- RESET & BASE ---------- */
+
+/* Zera margens, espaçamentos e define que o tamanho dos elementos
+   inclui borda e padding (box-sizing: border-box) para todos os elementos */
+   *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Variáveis globais de cor e sombra reutilizáveis em todo o CSS.
+     Usar :root permite trocar cores facilmente em um só lugar */
+  :root {
+    --azul-escuro:   #1a3a6b;
+    --azul-medio:    #07bdca;
+    --azul-claro:    #4aa3e8;
+    --azul-bg:       #2a6fc4;
+    --verde:         #c0ccd6;
+    --verde-claro:   #5dba85;
+    --cinza-hero:    #3d3d3d;
+    --cinza-nav:     #2c2c2c;
+    --cinza-benefi:  #f0f0f0;
+    --branco:        #ffffff;
+    --texto-escuro:  #222222;
+    --texto-medio:   #555555;
+    --sombra:        0 2px 12px rgba(0,0,0,0.12);
+  }
+  
+  /* Ativa rolagem suave ao clicar em links âncora (#secao) */
+  html { scroll-behavior: smooth; }
+  
+  /* Define a fonte padrão, tamanho base e cor do texto para todo o site */
+  body {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    color: var(--texto-escuro);
+    background: var(--branco);
+  }
+  
+  /* Remove sublinhado dos links e herda a cor do elemento pai */
+  a { text-decoration: none; color: inherit; }
+
+  /* Remove os marcadores padrão (bolinhas/números) das listas */
+  ul { list-style: none; }
+  
+  /* Centraliza o conteúdo na tela com largura máxima e espaçamento lateral */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  /* =============================================
+     HEADER TOPO
+     ============================================= */
+
+  /* Fundo azul do cabeçalho com sombra para dar profundidade */
+  .header-top {
+    background: var(--azul-bg);
+    padding: 12px 0;
+    box-shadow: var(--sombra);
+  }
+  
+  /* Alinha logo, busca e ações em linha horizontal com espaço entre eles */
+  .header-top__inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  /* --- LOGO --- */
+
+  /* Logo empilha o nome da loja em duas linhas, uma abaixo da outra */
+  .logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    min-width: 140px;
+  }
+  
+  /* Primeira linha do logo: fonte grande e forte, cor branca */
+  .logo__crystal {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--branco);
+    letter-spacing: -1px;
+  }
+  
+  /* Segunda linha do logo: texto menor em amarelo para destacar o slogan */
+  .logo__info {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f4a822;
+    letter-spacing: 0.05em;
+    text-align: right;
+    margin-top: -4px;
+  }
+  
+  /* --- BARRA DE BUSCA --- */
+
+  /* Campo de busca ocupa todo o espaço disponível entre logo e ações */
+  .search-bar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: var(--branco);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid var(--azul-claro);
+    transition: border-color 0.2s;
+  }
+  
+  /* Muda a borda para amarelo quando o campo está sendo usado (foco) */
+  .search-bar:focus-within {
+    border-color: #f4a822;
+  }
+  
+  /* Estilo do campo de texto dentro da barra de busca */
+  .search-bar__input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--texto-escuro);
+    background: transparent;
+  }
+  
+  /* Cor do texto de dica (placeholder) antes de digitar */
+  .search-bar__input::placeholder {
+    color: #aaa;
+  }
+  
+  /* Botão do ícone de lupa sem fundo, com cursor de clique */
+  .search-bar__btn {
+    background: none;
+    border: none;
+    padding: 10px 14px;
+    cursor: pointer;
+    color: var(--azul-medio);
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+  }
+  
+  /* Lupa fica mais escura ao passar o mouse por cima */
+  .search-bar__btn:hover {
+    color: var(--azul-escuro);
+  }
+  
+  /* --- AÇÕES DO HEADER --- */
+
+  /* Agrupa os botões de atendimento, login e carrinho lado a lado */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  /* Cada ação (ícone + texto) fica em linha, com cor branca */
+  .action-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--branco);
+    transition: opacity 0.2s;
+  }
+  
+  /* Reduz levemente a opacidade ao passar o mouse (efeito hover) */
+  .action-item:hover { opacity: 0.85; }
+  
+  /* Ícones SVG dentro das ações ficam brancos */
+  .action-item svg {
+    flex-shrink: 0;
+    stroke: var(--branco);
+  }
+  
+  /* Texto pequeno ao lado do ícone com quebra de linha */
+  .action-item__label {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  
+  /* Links "Entrar" e "Cadastrar" em negrito e brancos */
+  .action-item__label strong,
+  .action-item__label a {
+    color: var(--branco);
+    font-weight: 700;
+  }
+  
+  /* Sublinha o link ao passar o mouse */
+  .action-item__label a:hover {
+    text-decoration: underline;
+  }
+  
+  /* --- CARRINHO --- */
+
+  /* Botão do carrinho com posição relativa para o badge de quantidade */
+  .cart-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--branco);
+    padding: 6px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  
+  /* Fundo semitransparente ao passar o mouse no carrinho */
+  .cart-btn:hover {
+    background: rgba(255,255,255,0.15);
+  }
+  
+  /* Ícone do carrinho em branco */
+  .cart-btn svg { stroke: var(--branco); }
+  
+  /* Badge amarelo redondo com o número de itens no carrinho */
+  .cart-btn__badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #f4a822;
+    color: var(--azul-escuro);
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* =============================================
+     NAVBAR
+     ============================================= */
+
+  /* Barra de navegação escura com linha azul no topo para destaque */
+  .navbar {
+    background: var(--cinza-nav);
+    border-top: 3px solid var(--azul-claro);
+  }
+  
+  /* Alinha os itens do menu em linha */
+  .navbar__inner {
+    display: flex;
+    align-items: center;
+  }
+  
+  /* Lista do menu em linha, quebrando em telas menores */
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  /* Cada item do menu: texto claro, sem quebra de linha, com transição de cor */
+  .nav-list__item > a {
+    display: block;
+    padding: 13px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #e0e0e0;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  
+  /* Destaca o item do menu com fundo azul ao passar o mouse */
+  .nav-list__item > a:hover {
+    background: var(--azul-medio);
+    color: var(--branco);
+  }
+  
+  /* Setinha pequena ao lado de itens com submenu */
+  .nav-list__item .arrow {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-left: 2px;
+  }
+  
+  /* =============================================
+     HERO / BANNER PRINCIPAL
+     ============================================= */
+
+  /* Seção principal em fundo escuro, ocupa pelo menos 380px de altura */
+  .hero {
+    background: var(--cinza-hero);
+    padding: 0;
+    min-height: 380px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Conteúdo do banner alinhado em linha com espaço entre imagem e texto */
+  .hero__inner {
+    display: flex;
+    align-items: center;
+    min-height: 380px;
+    gap: 40px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    position: relative;
+  }
+  
+  /* --- IMAGEM --- */
+
+  /* Área da imagem do produto com largura fixa */
+  .hero__image-wrap {
+    flex: 0 0 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* 
+    Se você tiver a imagem da impressora, substitua o placeholder abaixo
+    por uma tag <img>. Exemplo no HTML:
+    <img src="impressora.png" alt="Impressora Bematech" class="hero__img" />
+  */
+
+  /* Placeholder em emoji com animação flutuante (quando não há imagem real) */
+  .hero__img-placeholder {
+    font-size: 160px;
+    line-height: 1;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Estilo para imagem real do produto: contida na área sem distorção */
+  .hero__img {
+    max-width: 400px;
+    max-height: 300px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Animação de flutuar: sobe e desce 8px de forma suave e infinita */
+  @keyframes float {
+    0%, 100% { transform: translateY(0);   }
+    50%       { transform: translateY(-8px); }
+  }
+  
+  /* --- TEXTO DO PRODUTO --- */
+
+  /* Área de texto ocupa o restante do espaço ao lado da imagem */
+  .hero__content {
+    flex: 1;
+  }
+  
+  /* Título grande e branco do produto em destaque */
+  .hero__title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--branco);
+    line-height: 1.25;
+    margin-bottom: 20px;
+    letter-spacing: 0.01em;
+  }
+  
+  /* Linha que contém o preço e o rótulo "no pix" lado a lado */
+  .hero__price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  
+  /* Preço principal em fonte grande e cor verde */
+  .hero__price {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: var(--verde-claro);
+    line-height: 1;
+  }
+  
+  /* Texto "no pix" menor ao lado do preço */
+  .hero__price-label {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--verde-claro);
+  }
+  
+  /* Texto de desconto abaixo do preço, em verde */
+  .hero__discount {
+    font-size: 14px;
+    color: var(--verde-claro);
+    margin-bottom: 28px;
+    font-weight: 600;
+  }
+  
+  /* Botão "Conferir" arredondado com efeito de hover e elevação */
+  .hero__btn {
+    display: inline-block;
+    padding: 13px 44px;
+    background: #d8d8d8;
+    color: var(--cinza-hero);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+  
+  /* Botão sobe levemente e clareia ao passar o mouse */
+  .hero__btn:hover {
+    background: var(--branco);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+  
+  /* Botão volta ao lugar quando clicado */
+  .hero__btn:active {
+    transform: translateY(0);
+  }
+  
+  /* --- DOTS SLIDER --- */
+
+  /* Pontinhos do slider posicionados no canto inferior direito do banner */
+  .hero__dots {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    display: flex;
+    gap: 6px;
+  }
+  
+  /* Cada pontinho: círculo pequeno semitransparente */
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  /* Pontinho ativo (slide atual) fica totalmente branco */
+  .dot--active {
+    background: var(--branco);
+  }
+  
+  /* Pontinho fica mais visível ao passar o mouse */
+  .dot:hover {
+    background: rgba(255,255,255,0.7);
+  }
+  
+  /* =============================================
+     BARRA DE BENEFÍCIOS
+     ============================================= */
+
+  /* Faixa cinza clara abaixo do banner com borda superior sutil */
+  .benefits {
+    background: var(--cinza-benefi);
+    border-top: 1px solid #ddd;
+    padding: 18px 0;
+  }
+  
+  /* 4 benefícios lado a lado em colunas iguais */
+  .benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  
+  /* Cada benefício: ícone + texto alinhados em linha com divisor direito */
+  .benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 24px;
+    border-right: 1px solid #ddd;
+  }
+  
+  /* Remove a linha divisória do último benefício */
+  .benefit-item:last-child {
+    border-right: none;
+  }
+  
+  /* Ícone SVG do benefício em cor azul */
+  .benefit-item__icon {
+    flex-shrink: 0;
+    stroke: var(--azul-medio);
+  }
+  
+  /* Empilha o título e a descrição do benefício verticalmente */
+  .benefit-item__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  /* Título do benefício em negrito e cor azul */
+  .benefit-item__text strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--azul-medio);
+    line-height: 1.2;
+  }
+  
+  /* Descrição do benefício em cinza e menor */
+  .benefit-item__text span {
+    font-size: 12px;
+    color: var(--texto-medio);
+  }
+  
+  /* =============================================
+     RESPONSIVO
+     ============================================= */
+
+  /* Telas médias (tablets largos): reorganiza o header e reduz imagem/texto */
+  @media (max-width: 1024px) {
+    .header-top__inner { flex-wrap: wrap; }           /* Header quebra linha */
+    .search-bar { order: 3; width: 100%; flex: none; } /* Busca vai para linha de baixo */
+    .hero__image-wrap { flex: 0 0 320px; }             /* Imagem menor */
+    .hero__title { font-size: 28px; }                  /* Título menor */
+    .hero__price { font-size: 38px; }                  /* Preço menor */
+  }
+  
+  /* Telas menores (tablets e celulares): banner empilha, benefícios viram 2 colunas */
+  @media (max-width: 768px) {
+    .hero__inner { flex-direction: column; text-align: center; } /* Banner empilha */
+    .hero__image-wrap { flex: none; }
+    .hero__img-placeholder { font-size: 100px; }
+    .hero__price-box { justify-content: center; }
+    .benefits__grid { grid-template-columns: repeat(2, 1fr); }   /* 2 colunas */
+    .benefit-item:nth-child(2) { border-right: none; }
+    .benefit-item:nth-child(3) { border-top: 1px solid #ddd; }
+    .benefit-item:nth-child(4) { border-top: 1px solid #ddd; border-right: none; }
+    .action-item__label { display: none; }                        /* Esconde textos do header */
+    .nav-list__item > a { padding: 11px 10px; font-size: 12px; }
+  }
+  
+  /* Celulares pequenos: benefícios viram 1 coluna, logo menor */
+  @media (max-width: 480px) {
+    .logo__crystal { font-size: 28px; }
+    .benefits__grid { grid-template-columns: 1fr; }              /* 1 coluna */
+    .benefit-item { border-right: none; border-top: 1px solid #ddd; }
+    .benefit-item:first-child { border-top: none; }
+  }
+  .card__img {
+  width: 100%;
+  max-height: 700px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+.hero__btn {
+  margin-top: 15px;
+}
+/* =============================================
+   CARDS DE PRODUTO — adicione ao final do Style.css
+   ============================================= */
+
+/* Fundo cinza claro da seção de produtos */
+.produtos {
+  background: #f0f0f0;
+  padding: 40px 0;
+}
+
+/* Título centralizado da seção */
+.produtos__titulo {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a3a6b;
+  margin-bottom: 30px;
+}
+
+/* Grade de 3 colunas para os cards */
+.produtos__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Card individual: fundo branco, centralizado, com borda */
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #ddd;
+  position: relative;
+}
+
+/* Botão de favorito (coração) no canto superior direito */
+.card__favorito {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #f0f0f0;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #aaa;
+  font-size: 16px;
+}
+
+/* Coração fica vermelho ao passar o mouse */
+.card__favorito:hover { color: #e74c3c; }
+
+/* Imagem do produto contida na área sem distorcer */
+.card__img {
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  margin-bottom: 14px;
+}
+
+/* Nome do produto em negrito */
+.card__nome {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+/* Preço principal em azul ciano */
+.card__preco {
+  font-size: 20px;
+  font-weight: 700;
+  color: #07bdca;
+  margin-bottom: 2px;
+}
+
+/* Texto "no pix" menor ao lado do preço */
+.card__preco span {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Texto de desconto em cinza */
+.card__desconto {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+/* Preço original riscado */
+.card__preco-original {
+  font-size: 12px;
+  color: #aaa;
+  text-decoration: line-through;
+  margin-bottom: 14px;
+}
+
+/* Botão comprar azul escuro */
+.card__btn {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  background: #1a3a6b;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+/* Botão fica ciano ao passar o mouse */
+.card__btn:hover {
+  background: #07bdca;
+}
+
+/* Responsivo: 2 colunas em tablet */
+@media (max-width: 768px) {
+  .produtos__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Responsivo: 1 coluna em celular */
+@media (max-width: 480px) {
+  .produtos__grid { grid-template-columns: 1fr; }
+}
+/* =============================================
+   CADASTRO — adicione ao final do Style.css
+   ============================================= */
+
+/* Página de cadastro com fundo cinza centralizado */
+.cadastro-page {
+  min-height: 100vh;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Caixa branca central do formulário */
+.cadastro-box {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 40px;
+  width: 100%;
+  max-width: 480px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* Título do cadastro */
+.cadastro-box__titulo {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a3a6b;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+/* Subtítulo abaixo do título */
+.cadastro-box__sub {
+  font-size: 14px;
+  color: #888;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* Cada campo do formulário empilhado */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+/* Label do campo */
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+/* Input do campo */
+.form-group input {
+  padding: 11px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: #222;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* Borda azul ao focar no campo */
+.form-group input:focus {
+  border-color: #2a6fc4;
+}
+
+/* Mensagem de erro em vermelho abaixo do campo */
+.form-erro {
+  font-size: 12px;
+  color: #e74c3c;
+  margin-top: 4px;
+  min-height: 16px;
+}
+
+/* Botão de cadastrar azul escuro */
+.cadastro-btn {
+  width: 100%;
+  padding: 13px;
+  background: #1a3a6b;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: background 0.2s;
+  margin-top: 6px;
+}
+
+/* Botão fica ciano ao passar o mouse */
+.cadastro-btn:hover {
+  background: #07bdca;
+}
+
+/* Link de login abaixo do botão */
+.cadastro-login {
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+  margin-top: 16px;
+}
+
+.cadastro-login a {
+  color: #2a6fc4;
+  font-weight: 700;
+}
+
+.cadastro-login a:hover {
+  text-decoration: underline;
+}
+
+/* Footer simples */
+.footer {
+  background: #2c2c2c;
+  color: #aaa;
+  text-align: center;
+  padding: 16px 0;
+  font-size: 13px;
+}
